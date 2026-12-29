@@ -1,11 +1,9 @@
 # ProgrammingBlueprint
-# Name is BpCD(Blueprint Coding and Decomposition)
 
+# BpCD — Blueprint Coding and Decomposition
 
-There is I am making a special Blueprint for programming languages. 
+BpCD is a visual programming editor for Windows that lets you work with C++ and C# as both source code and interactive graphs.
 
-_First Languages are C++ and C#_
+Open an existing file and BpCD turns its functions, conditions, and calculations into connected nodes. You can follow the flow of execution, trace how values move between nodes, and explore a single function or the entire file on one canvas.
 
-Part of the programm already work, first trial will submit on 25th December
-
-This would be free and in this blueprint you can work both with programming language and Blueprint
+You can also build new logic by connecting nodes, then switch to the source code to see how it works. Changes made in the graph can be written back to the same file, so you can move between visual programming and writing code as you work.
