@@ -1,0 +1,22 @@
+﻿BpCD 0.19.0 — license and resale terms
+
+You receive permission to use BpCD. Copyright in the editor stays with its
+rights holders. No subscription is required. Please read the license first.
+After notice and a reasonable opportunity to review it, exercising rights
+that require this license indicates acceptance of the applicable terms.
+
+Use BpCD for free, including for paid work. You owe no BpCD royalties on
+revenue from your own games, applications or services.
+
+Selling BpCD itself or a modified edition, supplying it as an editor in
+a paid bundle, or charging for access to its editing features carries a
+10% royalty on attributable net sales after eligible refunds, indirect
+taxes, marketplace commissions and payment processing fees. Sellers must
+contact the maintainer via GitHub within 14 days of first offering it
+for payment and report privately each quarter with sales or adjustments.
+Exercising these distribution rights after notice indicates acceptance.
+A different rate requires a written agreement signed by both parties.
+
+Read the BpCD Community License 1.0 before distribution, especially
+sections 3–5. Third-party components retain their separate terms.
+Earlier MIT grants for 0.18.0 and 0.18.1 remain unchanged.

@@ -1,0 +1,182 @@
+﻿BpCD Privacy Policy
+Blueprint Coding and Decomposition · 0.19.0 for Windows
+Revision 1.0 · Draft for review
+
+You do not need a BpCD account to use the editor. During ordinary editing,
+BpCD processes projects on your computer. It does not automatically send
+the author your source code, graphs or keystrokes. If you ask for support
+or sell BpCD itself, the author receives the information described in
+section 3.
+
+1. Who is responsible and how to get in touch
+
+I am DMITRIY DJMUKHADZE, the author of BpCD, based in England, United
+Kingdom. I am the controller of the personal data I receive in connection
+with BpCD.
+
+Project page
+https://github.com/DmitriyDjmukhadze/BpCD
+
+For first contact, use the contact method listed on the project page.
+If only public Issues are available, you can simply write “BpCD privacy
+enquiry — please provide a private contact channel.”
+Other people will be able to see your profile name and the message.
+If we are already in touch privately, you can reply in the same channel.
+
+Keep addresses, payment details, reports, documents and project files out
+of public posts. I do not need passwords, access keys or hardware serial
+numbers to handle your enquiry.
+
+This policy covers the official BpCD release and my dealings with users
+and sellers. Third-party modifications, download sites and applications
+you build with BpCD may have their own privacy practices.
+
+2. What stays on your computer
+
+The editor reads the files and folders you select. It processes paths,
+text, graphs, node settings and compiler messages. When you enable key
+capture to assign a key, the editor reads the key in the active window.
+Keyboard nodes in a running project follow that project's logic.
+
+Where you may find data
+
+• BpCD_Cache in the project folder may contain file paths, text drafts,
+  node positions, connections and values entered in the graph.
+• BpCD_Cache\BAK Files may contain complete earlier versions of source
+  files, including information you have since removed from the current file.
+• %LOCALAPPDATA%\BpCD\Drafts holds local drafts, for example when the
+  editor cannot create a cache in the project folder.
+• %LOCALAPPDATA%\BpCD\WebView holds WebView2 runtime data.
+• Code checks and builds may create temporary file copies and build
+  outputs. Temporary files may remain on disk after a crash.
+
+Check the contents of an archive or repository before sharing a project.
+Cloud sync and shared folders can make copies available to other people.
+Removing the BpCD application folder does not clear all these locations.
+Before clearing local data, save any changes you need, close the editor
+and check your backups. Removing the cache may discard drafts and node
+layouts. I cannot delete these files remotely.
+
+3. When I receive information and why I use it
+
+Support and feedback
+You decide whether to contact me. I may receive your profile name, reply
+address, description of the problem, BpCD version and any screenshots
+or log extracts you provide. These may contain paths, names and code.
+Redact unnecessary details before sending. I use this information to
+respond and fix problems. My UK GDPR lawful basis is my legitimate interest
+in supporting users and improving the editor. Without a description or
+contact details, I may be unable to reproduce an issue or reply privately.
+
+Sales of BpCD or a Modified Edition
+Under sections 4 and 5 of the license, I receive details of the seller
+and their representative, sales channels, versions, amounts, deductions,
+currencies and payments. Sources include the seller, their representative
+and transaction information from a bank or payment service. Omit customer
+names and contact details from reports. You do not need to report revenue
+from your own games or applications covered by section 3 of the license.
+
+Where you are a party to the contract, I process information necessary
+to perform it or take steps at your request before entering into it.
+For an organisation's representative, I rely on my legitimate interest
+in managing payments with that organisation. For mandatory accounting and
+tax reporting, I rely on my legal obligations. Missing required information
+may prevent payment reconciliation and compliance with the terms for paid
+distribution.
+
+Investigating breaches and reviewing decisions
+I may review a public sales listing, its URL, the date, version,
+correspondence, payment records and material supplied by you or someone
+reporting a concern. My legitimate interests are investigating specific
+reports, protecting rights in BpCD and correcting errors in disputes.
+A person makes decisions under section 6 of the license. I do not use
+automated profiling to restrict rights or keep a device register based
+on disk or motherboard serial numbers or system UUIDs.
+
+Data protection requests and complaints
+To meet my legal obligations under data protection law, I use your contact
+details, the substance of your request, our correspondence and the outcome.
+If I have reasonable doubts about your identity, I will ask only for what
+I need to verify it.
+
+I do not sell personal data or use it for advertising profiles. Accepting
+the license does not in itself give consent to tracking or advertising.
+
+4. Other recipients and network connections
+
+I share only necessary information with communication and storage providers,
+banks and payment services, an accountant or a legal adviser where needed
+for the purposes in section 3. I may disclose information to a public
+authority or court when required by law.
+
+When you download BpCD or Tools packages or use Issues, GitHub processes
+access information and posts under its own policy. Others may copy public
+posts.
+https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+
+WebView2 may send diagnostic data to Microsoft. Some .NET SDK commands
+may send usage data to Microsoft. To opt out of .NET CLI telemetry, set
+the environment variable DOTNET_CLI_TELEMETRY_OPTOUT=1 before starting
+BpCD. This setting applies only to the .NET CLI.
+https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy
+https://learn.microsoft.com/en-us/dotnet/core/tools/telemetry
+
+When you build or run a project, tools, scripts and the program itself
+may connect to package registries and other network services. Review
+projects and dependencies before running them.
+
+I work in the United Kingdom. GitHub may process information in the US
+and other countries. If I arrange a restricted transfer of personal data
+outside the UK, I check whether UK adequacy regulations cover the transfer,
+put appropriate safeguards in place or rely on an applicable legal
+exception. You can request details of the destination, the transfer basis
+and a copy of applicable safeguards using the contact in section 1.
+
+5. How long I keep information
+
+• My copies of routine support messages and attachments — up to 12 months
+  after the enquiry closes. I delete unnecessary attachments sooner.
+• Statements, agreements and payment evidence — for as long as necessary
+  to settle accounts and meet statutory accounting and tax retention periods.
+  The three years in section 5 of the license apply to the seller's records.
+• Disputes, requests and complaints — until the matter is resolved. After
+  that I retain only what I need to implement a decision, demonstrate
+  compliance or protect rights within the applicable limitation period.
+  Relevant documents may be kept until ongoing proceedings end.
+
+When I no longer have grounds to retain information, I delete it or make
+it anonymous. These periods apply to copies I hold. Retention on your
+device, on GitHub and with other independent providers depends on your
+actions, settings and the providers' policies.
+
+6. Your rights and complaints
+
+Right to object
+Where I rely on legitimate interests, you may object at any time on
+grounds relating to your situation. I will stop that processing unless
+I can demonstrate compelling legitimate grounds that override your
+interests, rights and freedoms, or I need the data to establish, exercise
+or defend legal claims.
+
+You may request access to your data, a copy and correction of errors.
+Where the law provides for it, you may also request erasure, restriction
+or data portability. If processing relies on consent, you can withdraw it
+at any time. This does not affect the lawfulness of earlier processing.
+
+Use the contact in section 1. I normally respond to rights requests within
+one month. If the law allows an extension because of the complexity or
+number of requests, I will explain the reason and length of the extension
+within the first month. It may be up to two additional months.
+
+You can complain to me about data handling separately from requesting
+a review under the license. I will acknowledge your complaint within
+30 days, investigate without undue delay, keep you informed and tell you
+the outcome. You may also contact the UK's Information Commissioner's
+Office (ICO) or another competent authority.
+https://ico.org.uk/make-a-complaint/
+
+7. Updates
+
+I publish the current policy on the project page. If the purposes or
+methods of processing change materially, I will inform affected users
+in advance and obtain consent before new processing where required by law.

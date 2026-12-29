@@ -1,0 +1,38 @@
+﻿BpCD Community License 1.0 — negotiated royalty addendum
+Optional template for a different rate. Complete before signing.
+No addendum is required to use the standard 10% terms.
+
+Licensor                     DMITRIY DJMUKHADZE
+Licensor address and email   _____________________________________________
+Seller's legal name          _____________________________________________
+Registration and address     _____________________________________________
+Authorized signatory, title   _____________________________________________
+Private notice email         _____________________________________________
+
+The parties incorporate the attached BpCD Community License 1.0 and agree
+to vary its standard rate solely for the following Paid Offering.
+
+BpCD versions and modifications    _______________________________________
+Product and sales channels         _______________________________________
+Territory                          _______________________________________
+First and last day covered         _______________________________________
+Agreed rate in figures and words   ______% ________________________________
+Bundle allocation or "none"        _______________________________________
+Currency and conversion rule       _______________________________________
+Other changes by section or "none" _______________________________________
+___________________________________________________________________________
+
+The agreed percentage replaces 10% for the covered sales only. The base
+in section 5 and all other license terms continue unless expressly changed
+above. Refunds and chargebacks use the rate on the original sale. This
+addendum does not create a royalty on projects under section 3.
+Sales outside its scope remain subject to the standard terms, where
+applicable. No exclusivity or transfer of ownership is granted.
+
+This addendum takes effect on the later of the two signatures. It applies
+only to the stated period. No retroactive change applies unless expressly
+stated above. Both parties must sign further changes. Each signatory
+confirms authority to bind the named party. Keep one signed copy each.
+
+Licensor    Signature ____________________ Date ___________________________
+Seller      Signature ____________________ Date ___________________________
