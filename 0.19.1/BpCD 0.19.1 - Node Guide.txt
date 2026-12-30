@@ -1,0 +1,702 @@
+﻿BpCD 0.19.1   /   NODE GUIDE                              Windows x64
+──────────────────────────────────────────────────────────────────────────────
+
+New in 0.19.1 • Start with section 16. All 115 new nodes are in sections 17–25.
+
+CONTENTS
+
+01   YOUR FIRST GRAPH IN A MINUTE
+02   HOW TO READ AND CONNECT NODES
+03   UTILITIES  /  OUTPUT AND DELAYS
+04   VARIABLES  /  READING AND WRITING VALUES
+05   FLOW CONTROL  /  BRANCHES AND EXECUTION ORDER
+06   FLOW CONTROL  /  LOOPS
+07   FLOW CONTROL  /  NODES THAT REMEMBER STATE
+08   KEYBOARD  /  KEYBOARD INPUT
+09   ASYNC & TIMERS  /  BACKGROUND TASKS AND TIMERS
+10   MATH  /  NUMBERS
+11   COMPARISON AND LOGIC  /  CONDITIONS
+12   STRING  /  TEXT
+13   CONVERSIONS  /  TYPE CONVERSIONS
+14   GRAPH  /  FUNCTIONS AND EVENTS
+15   TROUBLESHOOTING
+16   NEW IN 0.19.1  /  THREE GRAPHS TO TRY
+17   ARRAYS  /  LOCAL ARRAYS
+18   MATH  /  RANGES AND CALCULATIONS
+19   STRING  /  FORMATTING AND SEARCH
+20   FLOW CONTROL  /  ROUTING AND CHECKS
+21   FILE SYSTEM  /  FILES AND FOLDERS
+22   CONSOLE  /  INPUT AND OUTPUT
+23   TIME AND ASYNC & TIMERS  /  TIMING
+24   VECTOR  /  GEOMETRY
+25   DEBUG  /  DIAGNOSTICS
+26   RUST  /  OPTIONAL PACK
+
+
+──────────────────────────────────────────────────────────────────────────────
+01   YOUR FIRST GRAPH IN A MINUTE
+──────────────────────────────────────────────────────────────────────────────
+
+Choose Edit → Create Project and create a console app. Open main() or Main().
+Press Ctrl + right-click on the empty grid and search for Print String. Add a
+Delay and a second Print String.
+
+  main() / Main() → Print String ("Start") → Delay (1000) → Print String ("Done")
+
+Connect the white arrows from left to right. Click the unconnected Text and
+Milliseconds fields to set their values. If there is already a Return Note at
+the end, connect it after the last node.
+
+Ctrl + S saves a draft. Ctrl + B checks your edits and writes them to the
+source file. Press Ctrl + B, then F5. The console prints Start and, one second
+later, Done.
+
+──────────────────────────────────────────────────────────────────────────────
+02   HOW TO READ AND CONNECT NODES
+──────────────────────────────────────────────────────────────────────────────
+
+White arrows control the order of actions. Colored round pins carry values. A
+node without white arrows supplies its result when another node needs it.
+
+In the examples, → means a wire. A dot identifies a pin, so Branch.True means
+the True output on Branch. Parentheses show values to enter in unconnected
+fields.
+
+Drag a wire from a pin onto the grid. Context Sensitive filters the choices.
+If a node is missing, check the pin type or use Shift + right-click on empty
+space to browse the menu.
+
+Ctrl + left-click a wire to remove it or a pin to disconnect all its wires.
+Esc cancels a drag. Ctrl + Z undoes the last graph edit.
+
+──────────────────────────────────────────────────────────────────────────────
+03   UTILITIES  /  OUTPUT AND DELAYS
+──────────────────────────────────────────────────────────────────────────────
+
+Print String           Prints Text as a line in the console. Type text or
+                       connect a string. Convert a number or key to a string
+                       first.
+Delay                  Waits for the specified number of milliseconds. 1000 ms
+                       = 1 second. In a regular chain it pauses the current
+                       thread. Use Run Async for a background delay.
+
+──────────────────────────────────────────────────────────────────────────────
+04   VARIABLES  /  READING AND WRITING VALUES
+──────────────────────────────────────────────────────────────────────────────
+
+Get                    Reads the current value. Drag a variable from Details
+                       and hold Ctrl as you drop it.
+Set                    Writes a value when execution reaches the node. Hold
+                       Alt when dropping the variable. Drop without a modifier
+                       to choose Get or Set.
+True / False           Fixed bool values. Drag from the Condition input onto
+                       the grid to choose one.
+Reference              In C++ and C#, drag a reference to create a Get node.
+                       Drag its output onto the grid to choose an accessible
+                       field or method. BpCD connects Target for you.
+
+Try an int variable named Score. Wire Get Score to Add.A, set B to 1 and
+connect Result to the value input on Set Score. Connect a white execution wire
+to Set Score. Each pass adds one point.
+
+──────────────────────────────────────────────────────────────────────────────
+05   FLOW CONTROL  /  BRANCHES AND EXECUTION ORDER
+──────────────────────────────────────────────────────────────────────────────
+
+Branch                 Checks a bool Condition and follows either True or
+                       False. If both paths continue the same way, connect
+                       them to one shared node.
+Case Branch            Matches an int or string Selection against the cases.
+                       Uses Default when none match. Click + Add Case to add a
+                       value and click a label to edit it.
+Sequence               Starts Then 0, Then 1 and the remaining outputs in
+                       order. Use + Add Pin for more. A Delay directly on a
+                       branch defers the rest of that path and lets the next
+                       output start. Read Key still waits for input.
+Return Note            Ends the function and returns the connected results. A
+                       void function can exit without a value. If a result is
+                       required, supply it on every return path.
+
+When editing source, keep the BpCD Sequence, BpCD Then and BpCD End Sequence
+comments. They let the editor restore the outputs when you reopen the file.
+
+──────────────────────────────────────────────────────────────────────────────
+06   FLOW CONTROL  /  LOOPS
+──────────────────────────────────────────────────────────────────────────────
+
+Connect the work for one iteration to Loop Body and the next step after the
+loop to Completed. The loop repeats automatically. Leave out any wire back to
+its input.
+
+For Loop               Counts from First Index through Last Index, inclusive.
+                       With 1 and 3, Index produces 1, 2, 3.
+Reverse For Loop       Counts down, including both endpoints. Set 3 and 1 to
+                       get 3, 2, 1.
+Repeat                 Runs the body Count times. With Count = 3, Index
+                       produces 0, 1, 2.
+For Each Loop          Walks through a Text string. Element supplies the
+                       current character on each pass.
+                       For arrays, see section 17.
+While Loop             Checks Condition before each iteration. If it starts
+                       False, the body never runs.
+Do While Loop          Runs the body before testing Condition. It always runs
+                       at least once.
+Break                  Exits the innermost loop immediately.
+Continue               Skips the rest of this iteration and moves to the next
+                       loop check.
+
+Try this. Connect execution to Repeat with Count = 3. Use two separate Print
+String nodes. The console prints 0, 1, 2 and Done.
+
+  Repeat.Loop Body → Print String
+  Repeat.Index → int to string → Print String.Text
+  Repeat.Completed → Print String ("Done")
+
+──────────────────────────────────────────────────────────────────────────────
+07   FLOW CONTROL  /  NODES THAT REMEMBER STATE
+──────────────────────────────────────────────────────────────────────────────
+
+Do Once                The first visit follows Completed. Later visits follow
+                       Skipped. Useful for showing a message once inside a
+                       loop.
+Do N                   The first N visits follow Completed. Later visits
+                       follow Skipped. Each visit needs a new input pulse. Use
+                       Repeat for N iterations from one pulse.
+Flip Flop              Alternates between A and B on successive visits,
+                       starting with A.
+Gate                   Open = true opens the gate. Close = true closes it.
+                       Both false keep the previous state. Close wins if both
+                       are true. Outputs are Open and Closed.
+
+To reset Do Once, Do N or Flip Flop, set Reset to true for one visit and then
+back to false. Keeping it true resets the node on every visit.
+
+──────────────────────────────────────────────────────────────────────────────
+08   KEYBOARD  /  KEYBOARD INPUT
+──────────────────────────────────────────────────────────────────────────────
+
+Input comes from the running program's console. Focus that window to test it.
+To assign a key, click the keyboard icon on the node and press a key, or
+search the list.
+
+Read Key               Waits for the selected key. Outputs it on Key, then
+                       continues execution.
+Read Any Key           Waits for one supported key press. Both Read nodes
+                       pause the current thread.
+Event Loop             Runs Loop Body repeatedly. Interval ms defaults to 16.
+                       Esc exits lets Esc end the loop. If you disable it,
+                       provide a Break path.
+Keyboard Event         Checks for one transition without waiting. Pressed
+                       fires on press, Released on release, Idle when there is
+                       no new event. Key supplies the key. Use Event Loop for
+                       continuous input.
+Key Branch             Down fires on press and on each check while held. Up
+                       fires once on release. Neither output fires before the
+                       first press.
+Key to String          Converts Key to a name such as Space. Find it in
+                       Conversions.
+
+Try Any key on Keyboard Event. Connect the first Print String with two wires,
+one for execution and one for text. Use a second Print String for release.
+
+  Event Loop.Loop Body → Keyboard Event
+  Keyboard Event.Pressed → Print String
+  Keyboard Event.Key → Key to String → Print String.Text
+  Keyboard Event.Released → Print String ("Released")
+
+For multiple keys, connect Loop Body to Sequence and each Then to its own Key
+Branch. The W, A, S, D and Space example requires the optional Rust pack.
+
+  Examples/Rust/KeyboardSequence/KeyboardSequence.rs
+
+──────────────────────────────────────────────────────────────────────────────
+09   ASYNC & TIMERS  /  BACKGROUND TASKS AND TIMERS
+──────────────────────────────────────────────────────────────────────────────
+
+Parallel               Runs 2 to 16 branches concurrently. Use + Add Pin for
+                       more. Completed fires once after every branch has
+                       finished. The order in which they finish can vary.
+Run Async              Runs Task in the background and continues through Then
+                       immediately. Another visit to the same node skips
+                       starting a second copy while Task is running.
+Set Timer              Tick fires after Interval ms. Each new interval starts
+                       when the previous Tick ends. Count sets the number of
+                       ticks. Zero repeats until cancellation or function
+                       exit. Then continues immediately.
+Clear Timer            Cancels future ticks by Timer ID in this function call.
+                       A tick already in progress can finish.
+Wait All               Waits for background jobs, finite timers and cancelled
+                       timers to finish in this call. Active timers with Count
+                       = 0 keep running.
+
+Use positive Interval ms and Timer ID values. Give concurrent timers different
+IDs. Keep timer setup, cancellation, Wait All and Return Note on the main
+path.
+
+Try this. Connect execution to Set Timer. The console prints Tick three times,
+then Done. Use two separate Print String nodes.
+
+  Set Timer (Interval ms = 500, Count = 3, Timer ID = 1)
+      Tick → Print String ("Tick")
+      Then → Wait All → Print String ("Done")
+
+To keep checking keys during a delay, wire Pressed to Run Async and put Delay
+on Task. A delay directly on the Event Loop path postpones the next check.
+
+Try the bundled timer example with two parallel branches.
+
+  Examples/CPP/Async/Async.cpp
+
+──────────────────────────────────────────────────────────────────────────────
+10   MATH  /  NUMBERS
+──────────────────────────────────────────────────────────────────────────────
+
+Connect Result to the next node. A and B are the inputs for binary operations.
+Their order matters for subtraction and division.
+
+Add                    Adds A + B. Example 7 + 2 = 9.
+Subtract               Subtracts B from A. Example 7 − 2 = 5.
+Multiply               Multiplies A by B. Multiply seconds by 1000 to get
+                       milliseconds.
+Divide                 Divides A by B. With int, 7 / 2 gives 3. Use float or
+                       double for 3.5. Avoid a zero divisor.
+Modulo                 Returns the integer remainder. 7 % 2 = 1. Use a nonzero
+                       divisor.
+Min / Max              Returns the smaller or larger of two values.
+Clamp                  Limits Value to the Min…Max range. With Value = 115,
+                       Min = 0 and Max = 100, the result is 100.
+Abs                    Absolute value. The result for −8 is 8.
+Round                  Rounds a float or double to the nearest whole value.
+                       Halves round away from zero. The result keeps its
+                       floating-point type.
+Random                 Picks an integer from Min inclusive to Max exclusive.
+                       Use 1 and 7 for a six-sided die. Store the result with
+                       Set to reuse the same roll.
+
+──────────────────────────────────────────────────────────────────────────────
+11   COMPARISON AND LOGIC  /  CONDITIONS
+──────────────────────────────────────────────────────────────────────────────
+
+These nodes return bool. Connect Result to Branch.Condition and feed a white
+execution wire into Branch.
+
+Equal                  A == B. The values are equal. Supports numbers, strings
+                       and bool.
+Not Equal              A != B. The values differ.
+Greater Than           A > B. The first number is larger.
+Greater or Equal       A >= B. The first number is larger or equal.
+Less Than              A < B. The first number is smaller.
+Less or Equal          A <= B. The first number is smaller or equal.
+AND                    All conditions must be true. Use + Add Pin for more
+                       inputs.
+OR                     At least one condition must be true. Use + Add Pin for
+                       more inputs.
+NOT                    Turns true into false and false into true.
+XOR                    Exactly one of the two conditions is true.
+
+Example. A door opens when the player has a key and at least 10 points. HasKey
+is a bool and Score is an int.
+
+  Get Score → Greater or Equal (B = 10) → AND.A
+  Get HasKey → AND.B
+  AND.Result → Branch.Condition
+  Branch.True → Print String ("Open")
+  Branch.False → Print String ("Locked")
+
+──────────────────────────────────────────────────────────────────────────────
+12   STRING  /  TEXT
+──────────────────────────────────────────────────────────────────────────────
+
+Append                 Joins A and B without adding a space. "Hi " and "Alex"
+                       give "Hi Alex".
+Contains               Tests whether Text contains Search. Matching is
+                       case-sensitive. Send the bool result to Branch.
+Replace                Replaces every match of Find in Text with the value in
+                       With. For example, change "red" to "blue".
+Length                 Returns the length of a string. "Hello" gives 5. C++
+                       counts bytes, C# counts UTF-16 code units and Rust
+                       counts Unicode scalar values. Some characters give
+                       different results across languages.
+Split                  Splits Text at Separator and returns one part by
+                       zero-based Index. For "red,blue" with Separator "," and
+                       Index = 1, the result is "blue". A missing part gives
+                       an empty string.
+
+──────────────────────────────────────────────────────────────────────────────
+13   CONVERSIONS  /  TYPE CONVERSIONS
+──────────────────────────────────────────────────────────────────────────────
+
+Read converter names from left to right. For example, float to int accepts a
+floating-point value and returns an integer. When wiring different supported
+types, choose Insert to add the suggested converter. Esc cancels the prompt.
+
+    int to float       int to double       int to string
+    float to int       float to double     float to string
+    double to int      double to float     double to string
+    string to int      string to float     string to double
+    bool to string     Key to String
+
+Converting to int drops the fractional part. For 2.9 the result is 2. To get
+3, use Round first. Invalid numeric text generally converts to 0.
+
+In Rust source, int, float and double correspond to i32, f32 and f64. To
+display a score, wire the data below and connect execution to Print String
+separately.
+
+  Get Score → int to string → Append.B
+  Append (A = "Score: ") → Print String.Text
+
+──────────────────────────────────────────────────────────────────────────────
+14   GRAPH  /  FUNCTIONS AND EVENTS
+──────────────────────────────────────────────────────────────────────────────
+
+Graph contains creation commands. Available choices depend on the open file,
+view and selection. Call nodes use the names of your functions and events.
+
+Create main() / Create Main()
+    Creates a missing program entry point. Look in Full View. C# uses Main(),
+    while C++ and Rust use main().
+
+Create New Function    Creates a function in Full View. Add inputs with +
+                       Parameter. Drag the function from Details onto a graph
+                       to call it.
+Create New Event       Adds a custom event. Define its inputs and call it from
+                       another part of the graph through Events.
+
+Convert Event to Function
+    Converts the active event to a function. Check its parameters and call
+    sites.
+
+Extract to Function    Select a group with one execution entry and a shared
+                       continuation. This moves it into a function and leaves
+                       a call in the graph.
+Is Pure                A function setting for calculations without side
+                       effects. The call has only data pins. Each use can
+                       evaluate the function again.
+Super Global           In C++ and C#, open a shared file via Tools → Open
+                       Super Global. Look for available Super Global Variables
+                       and Super Global Functions in the menu.
+
+──────────────────────────────────────────────────────────────────────────────
+15   TROUBLESHOOTING
+──────────────────────────────────────────────────────────────────────────────
+
+Select a node and press Ctrl + right-click directly on it. Clicking the empty
+grid instead opens the Add node menu.
+
+Update Node            Refresh a call after changing function inputs or
+                       results. Check the wires, especially after toggling Is
+                       Pure.
+Open Definition        Open the called function's definition. Double-clicking
+                       the call node also works.
+View Code              Inspect the source. For a new node, apply edits with
+                       Ctrl + B first. F4 switches views.
+Disconnect Links       Remove connections from selected nodes while keeping
+                       the nodes. To disconnect a single wire, use Ctrl +
+                       left-click on the wire.
+
+No console output? Check the white execution wire to Print String and the
+colored Text input. If the console closes too quickly, put Delay (2000) after
+the print.
+
+Graph waiting for input? Read Key suits a single blocking read. For continuous
+checks without waiting for a key, use Event Loop with Keyboard Event or Key
+Branch.
+
+Use Ctrl + F to find a node by name. Press F to fit the graph or Q to align
+selected nodes.
+
+
+──────────────────────────────────────────────────────────────────────────────
+16   NEW IN 0.19.1  /  THREE GRAPHS TO TRY
+──────────────────────────────────────────────────────────────────────────────
+
+Use Ctrl + right-click on the grid to search by the English names below. Ctrl
++ F finds nodes already on the graph. For Rust, install the optional pack as
+described in section 26.
+1. Print scores in ascending order
+In Details → Local Variables, press +. Name the variable scores, choose int
+and change Single to Array. Add three default values with + and enter 3, 1 and
+2. Click the grid icon beside scores to edit the list later.
+Drag scores to the graph and hold Ctrl as you release to create Get scores.
+Connect it to Array on both Sort and For Each Loop in the Arrays category.
+Leave Descending off. Connect the white execution pins as follows.
+  Entry → Sort → For Each Loop
+  Loop Body → Print Integer
+  Element → Print Integer.Value
+  Completed → Return Note
+Compile with Ctrl + B, then press F5. Expect 1, 2 and 3 on separate lines. For
+a large list, edit the defaults in Details. The 16-pin limit applies to Make
+Array.
+2. Show the player and score
+Enter {Player} scored {Points} in Format String. Set Player to Sam. Connect
+the integer 42 through int to string to Points. Connect Result to Print
+String.Text and connect execution to Print String. Expect “Sam scored 42”.
+3. Pause a timer
+Set Interval ms to 1000, Count to 1 and Timer ID to 1. Wire Tick to Print
+String with the text Tick. On the main execution path, use the same ID for
+Pause Timer and Resume Timer.
+  Set Timer.Then → Pause Timer → Delay (1500 ms) → Resume Timer → Wait All
+Expect one Tick about 2.5 seconds after starting. Keep Resume Timer before
+Wait All so the paused timer can finish.
+
+──────────────────────────────────────────────────────────────────────────────
+17   ARRAYS  /  LOCAL ARRAYS
+──────────────────────────────────────────────────────────────────────────────
+
+Indices start at 0. For operations that change an array, connect a mutable
+variable. Save a Make Array result with Set first. Local element types are
+int, float, double, bool and string.
+
+Make Array             Build an array of one type. Use + Add Pin or − Pin for
+                       0–16 elements. Disconnect the last pin before removing
+                       it.
+Add                    Append a value to the end of the array.
+Add Unique             Append a value only if it is missing.
+Get                    Read the element at Index. Check Is Valid Index first.
+Set Array Element      Replace an existing element at Index. This keeps the
+                       length unchanged.
+Insert                 Insert before Index. Use Length as the index to append.
+Remove Index           Remove one element by index. Later elements shift left.
+Remove Item            Remove every occurrence of a value.
+Length                 Count elements. For a nonempty array the last index is
+                       Length − 1.
+Clear                  Remove all elements. The array can be reused.
+Contains               Return true if the array contains the value.
+Find                   Return the first matching index, or −1 if absent.
+Sort                   Sort in ascending order. Set Descending to true to
+                       reverse the order.
+Shuffle                Rearrange the elements randomly. The result can match
+                       the original order.
+Reverse                Reverse the order in place.
+Random Element         Pick one element. Check that Length is greater than
+                       zero first.
+Is Valid Index         Return true for indices from 0 through Length − 1.
+                       Connect to Branch.
+For Each Loop          Run Loop Body for each Element and Index in a snapshot
+                       of the array. Continue through Completed.
+For Each Loop With Break
+                       Place Break on a path inside Loop Body to exit early
+                       and continue through Completed.
+
+──────────────────────────────────────────────────────────────────────────────
+18   MATH  /  RANGES AND CALCULATIONS
+──────────────────────────────────────────────────────────────────────────────
+
+Power                  Raise Base to Exponent. For example, 2 raised to 3
+                       gives 8.
+Square Root            Take the square root of a nonnegative value.
+Floor                  Round down. Floor of −1.2 is −2.
+Ceil                   Round up. Ceil of 1.2 is 2.
+Sin                    Sine of an angle in radians.
+Cos                    Cosine of an angle in radians.
+Tan                    Tangent of an angle in radians. Avoid angles near π/2
+                       plus multiples of π.
+Lerp                   Blend A and B. Alpha = 0 gives A, 0.5 gives the
+                       midpoint and 1 gives B.
+Map Range              Convert between ranges. For example, 5 in 0–10 becomes
+                       50 in 0–100. Clamp limits the result.
+Random Float           Generate a random number between Min and Max. Store it
+                       in a variable to reuse the same draw.
+Increment              Return the value plus one. Use Set to save the result.
+Decrement              Return the value minus one. Use Set to save the result.
+Is Nearly Equal        Check whether the absolute difference is at most
+                       Tolerance.
+In Range               Check whether the value lies between Min and Max,
+                       including both ends.
+Pi                     Return π, approximately 3.141593.
+
+──────────────────────────────────────────────────────────────────────────────
+19   STRING  /  FORMATTING AND SEARCH
+──────────────────────────────────────────────────────────────────────────────
+
+Text positions count bytes in C++, UTF-16 code units in C# and Unicode scalar
+values in Rust. Test accented characters and emoji in your target language.
+
+To Upper               Convert text to uppercase.
+To Lower               Convert text to lowercase.
+Trim                   Remove whitespace at both ends of the text.
+Substring              Read Length units starting at Start. The first position
+                       is 0.
+Starts With            Check whether the text begins with the specified
+                       prefix.
+Ends With              Check whether the text ends with the specified suffix.
+Find String            Return the first matching position, or −1 if absent.
+Reverse String         Reverse the text. Check the result with non-ASCII text
+                       in your target language.
+Is Empty               Check for an empty string. Use Trim first to ignore
+                       spaces.
+Is Numeric             Check whether text represents a finite number. Try −2.5
+                       using the keyboard minus sign.
+Format String          Enter 1–16 fields such as {Player} scored {Points}.
+                       Connect strings to the named pins. Renaming a field can
+                       disconnect it.
+Join                   Combine a string array into one string using Separator.
+
+──────────────────────────────────────────────────────────────────────────────
+20   FLOW CONTROL  /  ROUTING AND CHECKS
+──────────────────────────────────────────────────────────────────────────────
+
+Select                 Choose the True or False value using Condition. Connect
+                       the result to a data input.
+Select Index           Choose among three values. Index 0 selects the first, 1
+                       the second and any other index the third.
+MultiGate              Fire one output per visit, in order. Loop restarts the
+                       sequence. With Loop off, later visits go to Skipped.
+                       Reset starts over.
+Do Once MultiInput     Fire each valid Input Index once until Reset. Repeated
+                       indices go to Skipped.
+For Loop With Break    Count from First Index through Last Index. Connect a
+                       condition inside the body to Break to stop early.
+While Loop With Break  Repeat while Condition is true. Use Break or update the
+                       condition to avoid an endless loop.
+Sequence Random        Fire one random output per visit. Each output fires
+                       once before the next round. Reset starts a new round.
+Probability Branch     Use a probability from 0 to 1. At 0 execution takes
+                       False, at 1 it takes True.
+Is Valid               Connect a data pin and send the bool to Branch. Checks
+                       supported null or absent values and non-finite floats.
+                       Zero, false and empty strings are valid. Use Is Valid
+                       Index before Get.
+
+──────────────────────────────────────────────────────────────────────────────
+21   FILE SYSTEM  /  FILES AND FOLDERS
+──────────────────────────────────────────────────────────────────────────────
+
+Try these nodes in a temporary folder. Relative paths start at the working
+directory of the running program.
+
+Read Text File         On Success use Content. On Failed use Error. A missing
+                       file triggers Failed.
+Write Text File        Create a file or replace its contents. Create the
+                       parent folder first. Check the bool result.
+Append Text            Add text at the end of a file. Include a line break
+                       yourself if needed.
+File Exists            Check whether a path points to a file.
+Create Directory       Create a folder and any missing parent folders.
+Directory Exists       Check whether a folder exists.
+Get Files              List files directly inside a folder as an array of
+                       paths. Use For Each Loop to read them.
+Copy File              Copy a file to a new path. Choose an unused destination
+                       to avoid differences in overwrite behavior.
+Move File              Move or rename a file. Check the result before using
+                       the new path.
+Delete File            Delete the file at the given path. Test with a
+                       disposable copy. Graph Undo cannot restore a deleted
+                       file.
+Get File Size          Return file size in bytes, or −1 on error or overflow.
+Get File Name          Extract the last part of a path, including the
+                       extension.
+Get Extension          Extract the file extension including the dot, for
+                       example .txt.
+Combine Path           Combine a folder and a relative name using the platform
+                       separator.
+
+──────────────────────────────────────────────────────────────────────────────
+22   CONSOLE  /  INPUT AND OUTPUT
+──────────────────────────────────────────────────────────────────────────────
+
+Read Line              Wait for Enter and return the typed line as text.
+Read Integer           Read an integer from a line. Use Read Line first if you
+                       need to validate the original input.
+Read Float             Read a decimal number from a line. Use a decimal point,
+                       for example 2.5.
+Print Integer          Print an integer on its own line. Connect a loop index
+                       directly.
+Print Warning          Write a message marked [Warning] to the error stream.
+Print Error            Write a message marked [Error] to the error stream.
+                       Execution continues.
+Clear Console          Clear the console display. Terminal support varies.
+Set Console Color      Select a text color from 0 to 7. Try 3 for yellow in an
+                       ANSI terminal.
+Set Console Title      Change the title in a compatible terminal window.
+Set Cursor Position    Move the cursor before printing. X = 0 and Y = 0 select
+                       the upper-left corner.
+
+──────────────────────────────────────────────────────────────────────────────
+23   TIME AND ASYNC & TIMERS  /  TIMING
+──────────────────────────────────────────────────────────────────────────────
+
+Use distinct IDs for independent measurements. Delay takes milliseconds. Delay
+Seconds takes seconds. Pause Timer and Resume Timer are in Async & Timers.
+
+Get Current Time       Return UTC time in HH:mm:ss format.
+Get Current Date       Return the UTC date in YYYY-MM-DD format.
+Get Timestamp          Return the Unix timestamp in whole seconds.
+Get Delta Time         Measure seconds since the previous call with this ID. A
+                       fresh ID starts at zero.
+Start Stopwatch        Start timing from zero using a stopwatch ID.
+Stop Stopwatch         Stop the stopwatch and return the elapsed seconds.
+Get Elapsed Time       Read elapsed seconds without stopping the stopwatch.
+Reset Stopwatch        Clear the elapsed time and leave the stopwatch stopped.
+Delay Seconds          Pause the current execution thread for a number of
+                       seconds. Use 0.5 for half a second.
+Delay Until            Wait until a Unix timestamp in seconds. A past
+                       timestamp continues immediately.
+Pause Timer            Freeze the remaining interval of a running timer by
+                       Timer ID. An active Tick can finish.
+Resume Timer           Continue a paused timer from the remaining interval.
+                       Use the same Timer ID in the same function call.
+Is Timer Active        Return true if the timer is running. A paused timer
+                       returns false.
+Get Remaining Time     Read the time until the next Tick in milliseconds.
+                       While paused the value stays fixed.
+
+──────────────────────────────────────────────────────────────────────────────
+24   VECTOR  /  GEOMETRY
+──────────────────────────────────────────────────────────────────────────────
+
+Make Vector 2D         Build a vector from X and Y.
+Make Vector 3D         Build a vector from X, Y and Z.
+Make Vector 4D         Build a vector from X, Y, Z and W.
+Break Vector           Expose each coordinate on its own float pin.
+Add Vector             Add matching coordinates of two vectors.
+Subtract Vector        Subtract B from A component by component.
+Multiply Vector        Multiply every coordinate by Scale.
+Vector Length          Calculate the magnitude. A vector (3, 4) has length 5.
+Normalize              Scale a nonzero vector to length 1. A zero vector stays
+                       zero.
+Distance               Return the distance between two points.
+Dot Product            Sum the products of matching coordinates. A zero result
+                       for nonzero vectors means they are perpendicular.
+Cross Product          For two 3D vectors, return their cross product.
+                       Parallel vectors give zero.
+Rotate Vector          Rotate in the XY plane by an angle in radians. Other
+                       coordinates stay unchanged.
+Random Direction       Generate a random direction by normalizing a random
+                       vector.
+Vector Lerp            Interpolate each coordinate from A to B. Alpha = 0.5
+                       gives the midpoint.
+
+──────────────────────────────────────────────────────────────────────────────
+25   DEBUG  /  DIAGNOSTICS
+──────────────────────────────────────────────────────────────────────────────
+
+Breakpoint             Print a prompt and wait for Enter in the running
+                       program's console.
+Watch Variable         Print the connected value with [Watch] each time
+                       execution reaches this node.
+Print Debug            Send a message with [Debug] to the error stream.
+Assert                 Continue when Condition is true. A false condition
+                       raises an error with your message and can stop the
+                       program.
+Execution Counter      Count calls. With Reset enabled the current call
+                       returns 1. Multiple counters can share state.
+Execution Time         Read seconds since the previous measurement and restart
+                       it. Use the same ID before and after the work.
+Log to File            Append a line to the log file. Check the bool result
+                       for success.
+
+──────────────────────────────────────────────────────────────────────────────
+26   RUST  /  OPTIONAL PACK
+──────────────────────────────────────────────────────────────────────────────
+
+https://github.com/DmitriyDjmukhadze/Tools_For_BpCD/releases
+
+Download BpCD-Rust-1.101.0-win-x64.zip. Extract Tools and Examples beside
+BpCD.exe. Back up edited examples before merging folders. Check that
+Tools\Rust\bin\rustc.exe and cargo.exe are present.
+
+Tools → Language and engine → Install more tools → Refresh
+Language = Rust     Engine = None     Continue
+Ctrl + O → Examples\Rust\Hello\Hello.rs → F5
