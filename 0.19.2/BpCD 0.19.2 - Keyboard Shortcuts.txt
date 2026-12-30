@@ -1,0 +1,182 @@
+﻿BpCD 0.19.2  |  Keyboard Shortcuts  |  Windows x64
+==============================================================================
+LMB = left mouse button. RMB = right mouse button. Hold keys joined by + together.
+For graph shortcuts, close any open menus and move focus out of text fields.
+
+
+QUICK START  /  0.19.2
+------------------------------------------------------------------------------
+Ctrl + RMB         Add a node on the grid. Search for Make Array, Sort,
+                   Format String or Pause Timer.
+Ctrl + F           Find a node or text already in this file.
+Ctrl + B → Ctrl + F5   Apply edits, then build and run.
+
+In Details → Local Variables, choose Array to edit elements. Use + to add a
+row and × to remove one. Finish typing and click the grid before using graph
+shortcuts. On Make Array use + Add Pin or − Pin.
+
+DEBUGGING  /  C++, C# AND RUST
+------------------------------------------------------------------------------
+F5                 Start debugging or continue to the next breakpoint.
+Ctrl + F5          Build and run normally. Use this for console input.
+F6                 Pause a running debug session.
+Shift + F5         Stop debugging.
+Ctrl + Shift + F5  Restart debugging.
+F9                 Toggle a breakpoint on the selected node or current line.
+F10                Step over a call.
+F11                Step into a call when source is available.
+Shift + F11        Finish the current function and return to the caller.
+F4                 Switch between graph and source.
+
+Click a line number to toggle a breakpoint. Right-click it to set a condition.
+On a selected node use Ctrl + RMB → Conditional Breakpoint. Try health <= 30.
+Apply pending changes with Ctrl + B before debugging. See section 27 of the
+Node Guide for a walkthrough using Player.
+
+
+01   SAVE, COMPILE, BUILD AND RUN
+------------------------------------------------------------------------------
+Ctrl + S           Save a local draft of the code or graph, including node
+                   positions. The source file stays unchanged.
+Ctrl + B           Compile — check your changes and write them to the source
+                   file if the check succeeds.
+Ctrl + Shift + B   Build — choose an output folder and name for the build.
+Ctrl + F5          Run — build and launch the program.
+
+To run your latest graph changes, press Ctrl + B, then Ctrl + F5.
+Use File → Restore saved draft to reopen a draft.
+Source backups are stored in BpCD_Cache\BAK Files.
+
+
+02   FILES AND NAVIGATION
+------------------------------------------------------------------------------
+Ctrl + N           Create a file (Edit → Create File).
+Ctrl + Shift + N   Create a project (Edit → Create Project).
+Ctrl + O           Open one or more files.
+Ctrl + Shift + O   Open a project folder.
+Enter              On a focused file tab, switch to that file. In the name
+                   field for a new file or project, confirm creation.
+F4                 Switch between the graph and the source code.
+Alt + ←            Go back in navigation history.
+Alt + →            Go forward in navigation history.
+F1                 Open the BpCD quick help.
+
+
+03   FIND IN THE CURRENT FILE
+------------------------------------------------------------------------------
+Ctrl + F           Open Find. In the graph, search nodes across all functions
+                   in the current file. In View Code, search the source text.
+F3                 Go to the next match while Find is open.
+Shift + F3         Go to the previous match.
+Enter              In the search field, go to the next match.
+Shift + Enter      In the search field, go to the previous match.
+Esc                Close Find.
+
+Use the search buttons to match case, match whole words or use regular
+expressions. In View Code, select a word to highlight its other occurrences.
+
+
+04   GRAPH — EDIT NODES
+------------------------------------------------------------------------------
+Ctrl + C           Copy selected nodes and the connections between them.
+Ctrl + X           Cut selected nodes and keep their internal connections.
+Ctrl + V           Paste the group at the mouse pointer.
+Ctrl + D           Duplicate the group nearby, keeping internal connections.
+Ctrl + Z           Undo the last graph edit in this file, even if you made it
+                   in a different function.
+Ctrl + Y           Redo a graph edit.
+Ctrl + Shift + Z   Another shortcut for redoing a graph edit.
+Delete / Backspace Delete selected nodes or a wire. The entry node is protected.
+Q                  Align nodes horizontally. With two nodes, the second one
+                   sets the height. For a group, the largest row sets it.
+F                  Fit the graph in the window. In Full View, fit all functions.
+Esc                Clear the selection. During a drag, cancel the action.
+
+After deleting a Return Note, make sure every path that must return a value
+still does so. You can undo the deletion with Ctrl + Z before compiling.
+
+
+05   GRAPH — SELECT, ZOOM AND MOVE
+------------------------------------------------------------------------------
+LMB on a node      Select the node.
+Ctrl + LMB         Add a node to the selection or remove it.
+Shift + LMB        Toggle a node in the selection, just like Ctrl + LMB.
+LMB on the grid    Drag a selection box. Hold Ctrl or Shift to keep the
+                   previous selection.
+LMB on a group     Drag any selected node to move the entire group.
+RMB + drag         Pan the canvas.
+Mouse wheel        Zoom in or out around the pointer.
+Double-click       On a function call node, open the function definition.
+
+In View → Full View
+  • Drag a frame header with LMB to move the function and all its nodes.
+  • Press Esc while dragging to cancel. To save the new position, release
+    the mouse button and press Ctrl + S.
+  • Click a function in Details to zoom to it.
+  • Double-click a frame header to open that function on its own.
+
+
+06   NODE MENUS AND CONNECTIONS
+------------------------------------------------------------------------------
+Ctrl + RMB         On the empty grid, open Add node to browse or search.
+Shift + RMB        Open Add node.
+Ctrl + RMB         On an already selected node, open its actions. Choose
+                   Update Node to refresh the pins on a call node.
+↓                  Move from the Add node search field to the results list.
+Enter              In the Add node search field, choose the first result.
+Esc                Close the menu or cancel a wire drag.
+
+LMB on a wire      Select the connection.
+Ctrl + LMB         On a wire, disconnect just that wire.
+Ctrl + LMB         On a pin, disconnect ALL wires attached to that pin.
+Alt + LMB          On a wire or pin, disconnect just as with Ctrl + LMB.
+
+Drag with LMB between compatible pins in either direction to connect them.
+Drop a wire on the empty grid to find and connect a node. If a conversion
+is available for two different pin types, you can insert the suggested node.
+
+
+07   DETAILS — VARIABLES AND FUNCTIONS
+------------------------------------------------------------------------------
+RMB on a name      Open the actions for a variable or function.
+LMB on a name      Go to a variable declaration or function definition.
+Drag a function onto the graph to create a call node.
+
+When dragging a variable onto the graph, hold the key as you release LMB.
+No modifier        Choose between Get and Set.
+Ctrl               Create a Get node to read the value.
+Alt                Create a Set node to write the value.
+Reference          Dragging a reference variable always creates a Get node.
+
+On a keyboard node, click the keyboard icon and press the key to assign.
+Click the icon again to cancel. While the button is active, pressing a key
+assigns it to the node even if it normally triggers an editor shortcut.
+
+
+08   VIEW CODE — EDIT TEXT
+------------------------------------------------------------------------------
+Enter              Keep the current indentation on the next line. After {
+                   indent one level deeper. Between { and } insert a blank
+                   line inside the block.
+Tab                Indent at the cursor or shift selected lines to the right.
+Shift + Tab        Reduce indentation for the current line or selected block.
+Backspace          In leading whitespace, move back one indentation step.
+}                  In leading whitespace, align with the matching opening brace.
+
+Standard shortcuts in editable text
+Ctrl + A           Select all text.
+Ctrl + C           Copy selected text.
+Ctrl + X           Cut selected text.
+Ctrl + V           Paste text from the clipboard.
+Ctrl + Z           Undo a text edit.
+Ctrl + Y           Redo a text edit.
+Ctrl + ← / →       Move one word to the left or right.
+Ctrl + Shift + ←   Extend the selection one word to the left.
+Ctrl + Shift + →   Extend the selection one word to the right.
+Home / End         Go to the start or end of the line.
+Ctrl + Home / End  Go to the start or end of the file.
+Ctrl + Backspace   Delete the word to the left of the cursor.
+Ctrl + Delete      Delete the word to the right of the cursor.
+
+If View Code is read-only because you have pending graph changes, press
+Ctrl + B to apply them. You can then edit the source text.
